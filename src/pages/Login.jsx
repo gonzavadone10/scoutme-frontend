@@ -29,26 +29,19 @@ export default function Login() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
+  e.preventDefault();
+  setError("");
 
-    try {
-      const data = await loginUser(form);
+  try {
+    const data = await loginUser(form);
 
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          nombre: data.user.nombreCompleto,
-          email: data.user.email,
-          role: "Jugador",
-        })
-      );
+    localStorage.setItem("user", JSON.stringify(data.user));
 
-      navigate("/");
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+    navigate("/");
+  } catch (err) {
+    setError(err.message);
+  }
+};
 
   return (
     <main className="auth-page">

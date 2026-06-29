@@ -7,6 +7,12 @@ export default function Navbar() {
 
   const user = JSON.parse(localStorage.getItem("user"));
 
+  const primerNombre =
+    user?.nombreCompleto?.split(" ")[0] ||
+    user?.nombre?.split(" ")[0] ||
+    user?.name?.split(" ")[0] ||
+    "";
+
   const cerrarSesion = () => {
     localStorage.removeItem("user");
     navigate("/");
@@ -70,7 +76,7 @@ export default function Navbar() {
                   color: "#071a2d",
                 }}
               >
-                👤 {user.nombre || user.name}
+                👤 {primerNombre}
               </span>
 
               <button

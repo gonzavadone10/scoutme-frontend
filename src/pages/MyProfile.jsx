@@ -1,15 +1,72 @@
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { eliminarPerfil, getPerfil } from "../services/api";
 import "./MyProfile.css";
 
 export default function MyProfile() {
-  const perfil = JSON.parse(localStorage.getItem("miPerfil"));
   const navigate = useNavigate();
-  const eliminarPerfil = () => {
-    localStorage.removeItem("miPerfil");
-    navigate("/mi-perfil");
+
+  const user = JSON.parse(localStorage.getItem("user"));
+  const [perfil, setPerfil] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const cargarPerfil = async () => {
+      if (!user?.id) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const data = await getPerfil(user.id);
+        setPerfil(data);
+      } catch (error) {
+        setPerfil(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    cargarPerfil();
+  }, [user?.id]);
+
+  const handleEliminarPerfil = async () => {
+    try {
+      await eliminarPerfil(user.id);
+      setPerfil(null);
+      navigate("/mi-perfil");
+    } catch (error) {
+      alert("No se pudo eliminar el perfil");
+    }
   };
 
-  if (!perfil || !perfil.nombre) {
+  if (!user) {
+    return (
+      <main className="profile-container">
+        <section className="profile-empty-card">
+          <h1>Mi Perfil Deportivo</h1>
+          <p>Primero tenés que iniciar sesión para crear tu perfil.</p>
+
+          <Link to="/login" className="profile-button">
+            Iniciar sesión
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
+  if (loading) {
+    return (
+      <main className="profile-container">
+        <section className="profile-empty-card">
+          <h1>Mi Perfil Deportivo</h1>
+          <p>Cargando perfil...</p>
+        </section>
+      </main>
+    );
+  }
+
+  if (!perfil) {
     return (
       <main className="profile-container">
         <section className="profile-empty-card">
@@ -30,41 +87,30 @@ export default function MyProfile() {
 
       <section className="profile-card">
         <div className="profile-avatar">
-          {perfil.nombre.charAt(0).toUpperCase()}
+          {user.nombreCompleto?.charAt(0).toUpperCase()}
         </div>
 
-        <h2>{perfil.nombre}</h2>
+        <h2>{user.nombreCompleto}</h2>
 
-        <p><strong>Edad:</strong> {perfil.edad} años</p>
-        <p><strong>Posición:</strong> {perfil.posicion}</p>
-        <p><strong>Club:</strong> {perfil.club}</p>
-        <p><strong>Pie hábil:</strong> {perfil.pie}</p>
-        <p><strong>Biografía:</strong> {perfil.biografia}</p>
-        {perfil.estadisticas && (
-  <>
-    <h3>Últimas estadísticas</h3>
+        <p>
+          <strong>Edad:</strong> {perfil.edad} años
+        </p>
 
-    <p>
-      <strong>Rival:</strong>{" "}
-      {perfil.estadisticas.rival}
-    </p>
+        <p>
+          <strong>Posición:</strong> {perfil.posicion}
+        </p>
 
-    <p>
-      <strong>Goles:</strong>{" "}
-      {perfil.estadisticas.goles}
-    </p>
+        <p>
+          <strong>Club:</strong> {perfil.club}
+        </p>
 
-    <p>
-      <strong>Asistencias:</strong>{" "}
-      {perfil.estadisticas.asistencias}
-    </p>
+        <p>
+          <strong>Pie hábil:</strong> {perfil.pie_habil}
+        </p>
 
-    <p>
-      <strong>Minutos:</strong>{" "}
-      {perfil.estadisticas.minutos}
-    </p>
-  </>
-)}
+        <p>
+          <strong>Biografía:</strong> {perfil.biografia}
+        </p>
 
         <Link to="/crear-perfil" className="profile-button">
           Editar perfil
@@ -72,7 +118,7 @@ export default function MyProfile() {
 
         <button
           className="profile-delete-button"
-          onClick={eliminarPerfil}
+          onClick={handleEliminarPerfil}
         >
           Eliminar perfil
         </button>

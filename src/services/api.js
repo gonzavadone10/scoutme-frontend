@@ -73,3 +73,56 @@ export const createPlayerStat = async (data) => {
   if (!res.ok) throw new Error("Error al crear estadística");
   return res.json();
 };
+
+export const getPerfil = async (usuarioId) => {
+  const res = await fetch(`${API_URL}/perfiles/${usuarioId}`);
+
+  if (!res.ok) {
+    throw new Error("Perfil no encontrado");
+  }
+
+  return res.json();
+};
+
+export const crearPerfil = async (perfil) => {
+  const res = await fetch(`${API_URL}/perfiles`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(perfil),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Error al crear perfil");
+  }
+
+  return res.json();
+};
+
+export const actualizarPerfil = async (usuarioId, perfil) => {
+  const res = await fetch(`${API_URL}/perfiles/${usuarioId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(perfil),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Error al actualizar perfil");
+  }
+
+  return res.json();
+};
+
+export const eliminarPerfil = async (usuarioId) => {
+  const res = await fetch(`${API_URL}/perfiles/${usuarioId}`, {
+    method: "DELETE",
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Error al eliminar perfil");
+  }
+
+  return res.json();
+};

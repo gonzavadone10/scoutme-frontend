@@ -1,73 +1,117 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  actualizarPerfil,
+  crearPerfil,
+  getPerfil,
+} from "../services/api";
 import "./CreateProfile.css";
 
 export default function CreateProfile() {
   const navigate = useNavigate();
 
-  const perfilGuardado = JSON.parse(
-    localStorage.getItem("miPerfil")
-  );
+  const user = JSON.parse(localStorage.getItem("user"));
 
-  const [nombre, setNombre] = useState(
-    perfilGuardado?.nombre || ""
-  );
+  const [perfilExistente, setPerfilExistente] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const [edad, setEdad] = useState(
-    perfilGuardado?.edad || ""
-  );
+  const [edad, setEdad] = useState("");
+  const [posicion, setPosicion] = useState("");
+  const [club, setClub] = useState("");
+  const [pie, setPie] = useState("");
+  const [biografia, setBiografia] = useState("");
 
-  const [posicion, setPosicion] = useState(
-    perfilGuardado?.posicion || ""
-  );
+  useEffect(() => {
+    const cargarPerfil = async () => {
+      if (!user?.id) {
+        setLoading(false);
+        return;
+      }
 
-  const [club, setClub] = useState(
-    perfilGuardado?.club || ""
-  );
+      try {
+        const perfil = await getPerfil(user.id);
 
-  const [pie, setPie] = useState(
-    perfilGuardado?.pie || ""
-  );
+        setPerfilExistente(true);
+        setEdad(perfil.edad || "");
+        setPosicion(perfil.posicion || "");
+        setClub(perfil.club || "");
+        setPie(perfil.pie_habil || "");
+        setBiografia(perfil.biografia || "");
+      } catch (error) {
+        setPerfilExistente(false);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const [biografia, setBiografia] = useState(
-    perfilGuardado?.biografia || ""
-  );
+    cargarPerfil();
+  }, [user?.id]);
 
-  const guardarPerfil = () => {
+  const guardarPerfil = async () => {
+    if (!user?.id) {
+      alert("Primero tenés que iniciar sesión");
+      navigate("/login");
+      return;
+    }
+
     const perfil = {
-      nombre,
+      usuarioId: user.id,
       edad,
       posicion,
       club,
-      pie,
+      pieHabil: pie,
       biografia,
     };
 
-    localStorage.setItem(
-      "miPerfil",
-      JSON.stringify(perfil)
-    );
+    try {
+      if (perfilExistente) {
+        await actualizarPerfil(user.id, perfil);
+      } else {
+        await crearPerfil(perfil);
+      }
 
-    navigate("/mi-perfil");
+      navigate("/mi-perfil");
+    } catch (error) {
+      alert(error.message || "No se pudo guardar el perfil");
+    }
   };
+
+  if (!user) {
+    return (
+      <main className="create-profile-container">
+        <section className="create-profile-card">
+          <h1>Crear perfil deportivo</h1>
+          <p>Primero tenés que iniciar sesión para crear tu perfil.</p>
+
+          <button onClick={() => navigate("/login")}>
+            Iniciar sesión
+          </button>
+        </section>
+      </main>
+    );
+  }
+
+  if (loading) {
+    return (
+      <main className="create-profile-container">
+        <section className="create-profile-card">
+          <h1>Perfil deportivo</h1>
+          <p>Cargando datos...</p>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="create-profile-container">
       <section className="create-profile-card">
         <h1>
-          {perfilGuardado
+          {perfilExistente
             ? "Editar perfil deportivo"
             : "Crear perfil deportivo"}
         </h1>
 
         <div className="create-profile-grid">
-          <input
-            type="text"
-            placeholder="Nombre completo"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-          />
-
           <input
             type="number"
             placeholder="Edad"
@@ -104,7 +148,7 @@ export default function CreateProfile() {
         />
 
         <button onClick={guardarPerfil}>
-          {perfilGuardado ? "Guardar cambios" : "Guardar perfil"}
+          {perfilExistente ? "Guardar cambios" : "Guardar perfil"}
         </button>
       </section>
     </main>
