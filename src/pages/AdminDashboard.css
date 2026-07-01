@@ -1,0 +1,193 @@
+.admin-container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 130px 0 80px;
+  color: #071a2d;
+}
+
+.admin-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.admin-kicker {
+  margin: 0 0 8px;
+  color: #0b4ea2;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.admin-header h1 {
+  margin: 0 0 10px;
+  font-size: 38px;
+  color: #071a2d;
+}
+
+.admin-header p {
+  margin: 0;
+  color: #526171;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.admin-card {
+  background: linear-gradient(135deg, #0b4ea2, #1694ff);
+  color: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(22, 148, 255, 0.25);
+}
+
+.admin-card span {
+  font-size: 28px;
+}
+
+.admin-card p {
+  margin: 14px 0 8px;
+  opacity: 0.9;
+  font-weight: 700;
+}
+
+.admin-card strong {
+  font-size: 36px;
+  font-weight: 900;
+}
+
+.admin-section {
+  margin-top: 32px;
+}
+
+.admin-section h2 {
+  color: #071a2d;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.role-pill {
+  background: #edf5ff;
+  border: 1px solid #d7e8ff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #071a2d;
+}
+
+.role-pill span {
+  font-weight: 800;
+}
+
+.role-pill strong {
+  font-size: 22px;
+  color: #0b4ea2;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid #dbe7f4;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.admin-table th {
+  text-align: left;
+  background: #edf5ff;
+  color: #071a2d;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.admin-table td {
+  padding: 16px;
+  border-top: 1px solid #e5eef8;
+  color: #1b2b3d;
+}
+
+.admin-table tr:hover {
+  background: #f8fbff;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.role-admin {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.role-jugador {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.role-entrenador {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.role-scout {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.admin-error {
+  color: #dc2626;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .admin-cards,
+  .roles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-cards,
+  .roles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-panel {
+    padding: 22px;
+  }
+}

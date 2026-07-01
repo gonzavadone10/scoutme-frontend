@@ -20,38 +20,54 @@ export default function Login() {
     });
   };
 
-  const goByRole = (role) => {
-    if (role === "Jugador") navigate("/dashboard-jugador");
-    else if (role === "Entrenador") navigate("/dashboard-entrenador");
-    else if (role === "Scout") navigate("/dashboard-scout");
-    else if (role === "Admin") navigate("/dashboard-admin");
-    else navigate("/");
-  };
-
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError("");
+    e.preventDefault();
+    setError("");
 
-  try {
-    const data = await loginUser(form);
+    try {
+      const data = await loginUser(form);
 
-    localStorage.setItem("user", JSON.stringify(data.user));
+      // Guardamos TODO el usuario que viene del backend
+      localStorage.setItem("user", JSON.stringify(data.user));
 
-    navigate("/");
-  } catch (err) {
-    setError(err.message);
-  }
-};
+      // Redirección según el rol
+      switch (data.user.role) {
+        case "Admin":
+          navigate("/admin");
+          break;
+
+        case "Entrenador":
+          navigate("/");
+          break;
+
+        case "Scout":
+          navigate("/");
+          break;
+
+        case "Jugador":
+        default:
+          navigate("/");
+          break;
+      }
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <main className="auth-page">
       <section className="auth-main">
         <div className="auth-card auth-card--login">
-          <h1 className="page-title login-title">Iniciar Sesión</h1>
+          <h1 className="page-title login-title">
+            Iniciar Sesión
+          </h1>
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label className="form-label">Correo electrónico</label>
+              <label className="form-label">
+                Correo electrónico
+              </label>
+
               <div className="form-input-wrapper">
                 <input
                   type="email"
@@ -66,7 +82,10 @@ export default function Login() {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Contraseña</label>
+              <label className="form-label">
+                Contraseña
+              </label>
+
               <div className="form-input-wrapper">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -77,10 +96,17 @@ export default function Login() {
                   placeholder="Ingresá tu contraseña"
                   required
                 />
+
                 <span
                   className="eye-toggle"
-                  onClick={() => setShowPassword(!showPassword)}
-                  title={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  onClick={() =>
+                    setShowPassword(!showPassword)
+                  }
+                  title={
+                    showPassword
+                      ? "Ocultar contraseña"
+                      : "Mostrar contraseña"
+                  }
                 >
                   {showPassword ? "🙈" : "👁️"}
                 </span>
@@ -91,21 +117,33 @@ export default function Login() {
               <button
                 type="button"
                 className="forgot-link"
-                onClick={() => alert("Funcionalidad futura")}
+                onClick={() =>
+                  alert("Funcionalidad futura")
+                }
               >
                 ¿Olvidaste tu contraseña?
               </button>
             </div>
 
-            {error && <p className="login-error">{error}</p>}
+            {error && (
+              <p className="login-error">
+                {error}
+              </p>
+            )}
 
-            <button type="submit" className="btn-primary login-btn">
+            <button
+              type="submit"
+              className="btn-primary login-btn"
+            >
               Iniciar Sesión
             </button>
 
             <p className="login-register-text">
               ¿No tenés una cuenta?{" "}
-              <Link to="/register" className="login-register-link">
+              <Link
+                to="/register"
+                className="login-register-link"
+              >
                 Registrate
               </Link>
             </p>

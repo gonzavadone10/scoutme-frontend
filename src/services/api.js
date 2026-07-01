@@ -126,3 +126,42 @@ export const eliminarPerfil = async (usuarioId) => {
 
   return res.json();
 };
+
+// ESTADÍSTICAS CON MYSQL
+export const getEstadisticas = async (perfilId) => {
+  const res = await fetch(`${API_URL}/estadisticas/${perfilId}`);
+
+  if (!res.ok) {
+    throw new Error("Error al obtener estadísticas");
+  }
+
+  return res.json();
+};
+
+export const crearEstadistica = async (estadistica) => {
+  const res = await fetch(`${API_URL}/estadisticas`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(estadistica),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Error al guardar estadística");
+  }
+
+  return res.json();
+};
+
+export const eliminarEstadistica = async (id) => {
+  const res = await fetch(`${API_URL}/estadisticas/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Error al eliminar estadística");
+  }
+
+  return res.json();
+};

@@ -19,7 +19,6 @@ export default function Navbar() {
     window.location.reload();
   };
 
-  // Ocultar navbar en login y registro
   if (location.pathname === "/login" || location.pathname === "/register") {
     return null;
   }
@@ -47,7 +46,7 @@ export default function Navbar() {
             Mi Perfil
           </NavLink>
 
-          <NavLink to="/stats" className={linkClass}>
+          <NavLink to="/estadisticas" className={linkClass}>
             Estadísticas
           </NavLink>
 
@@ -74,15 +73,13 @@ export default function Navbar() {
                 style={{
                   fontWeight: "600",
                   color: "#071a2d",
+                  whiteSpace: "nowrap",
                 }}
               >
                 👤 {primerNombre}
               </span>
 
-              <button
-                className="btn-nav-primary"
-                onClick={cerrarSesion}
-              >
+              <button className="btn-nav-primary" onClick={cerrarSesion}>
                 Cerrar sesión
               </button>
             </>

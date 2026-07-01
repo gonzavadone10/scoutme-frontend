@@ -12,6 +12,7 @@ import Register from "./pages/Register.jsx";
 import PlayerProfile from "./pages/PlayerProfile";
 import ComparePlayers from "./pages/ComparePlayers";
 import CreateProfile from "./pages/CreateProfile";
+import AdminDashboard from "./pages/AdminDashboard";
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/mi-perfil" element={<MyProfile />} />
         <Route path="/estadisticas" element={<Stats />} />
         <Route path="/crear-perfil" element={<CreateProfile />} />
+        <Route path="/admin" element={<AdminDashboard />} />
       </Routes>
     </div>
   );
