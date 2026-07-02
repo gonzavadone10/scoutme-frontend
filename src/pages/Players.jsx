@@ -163,9 +163,9 @@ export default function Jugadores() {
     pie: j.pie_habil || "Sin informar",
     estado: "Perfil registrado",
     validado: true,
-    goles: 0,
-    asistencias: 0,
-    minutos: 0,
+    goles: Number(j.goles),
+    asistencias: Number(j.asistencias),
+    minutos: Number(j.minutos),
     descripcion: j.biografia || "Jugador registrado en ScoutMe.",
     origen: "mysql",
   }));
@@ -233,9 +233,8 @@ export default function Jugadores() {
       <section className="players-grid">
         {jugadoresFiltrados.map((jugador) => (
           <article
-            className={`player-card scout-card ${
-              soloValidados && !jugador.validado ? "player-card-disabled" : ""
-            }`}
+            className={`player-card scout-card ${soloValidados && !jugador.validado ? "player-card-disabled" : ""
+              }`}
             key={jugador.id}
           >
             <div className="player-card-top">
@@ -300,11 +299,7 @@ export default function Jugadores() {
 
             <div className="player-actions">
               <button
-                onClick={() =>
-                  jugador.origen === "mysql"
-                    ? navigate(`/jugadores/${jugador.perfilId}`)
-                    : navigate(`/jugadores/${jugador.id}`)
-                }
+                onClick={() => navigate(`/jugadores/${jugador.id}`)}
               >
                 Ver perfil
               </button>

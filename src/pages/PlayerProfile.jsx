@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   BarChart,
@@ -8,6 +9,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
+import { getPerfiles, getEstadisticas } from "../services/api";
 
 const jugadores = [
   {
@@ -170,20 +172,81 @@ export default function PlayerProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const jugador = jugadores.find((j) => j.id === Number(id)) || jugadores[0];
+  const [jugadorBD, setJugadorBD] = useState(null);
+  const [loading, setLoading] = useState(id?.startsWith("db-"));
+
+  useEffect(() => {
+    const cargarJugadorBD = async () => {
+      if (!id?.startsWith("db-")) return;
+
+      try {
+        const perfilId = Number(id.replace("db-", ""));
+
+        const perfiles = await getPerfiles();
+        const perfil = perfiles.find((p) => p.perfil_id === perfilId);
+
+        if (!perfil) {
+          setJugadorBD(null);
+          return;
+        }
+
+        const stats = await getEstadisticas(perfil.perfil_id);
+
+        setJugadorBD({
+          id: `db-${perfil.perfil_id}`,
+          nombre: perfil.nombre_completo,
+          posicion: perfil.posicion,
+          edad: perfil.edad,
+          club: perfil.club,
+          pie: perfil.pie_habil,
+          estado: "Perfil registrado",
+          validado: true,
+          goles: Number(perfil.goles || 0),
+          asistencias: Number(perfil.asistencias || 0),
+          minutos: Number(perfil.minutos || 0),
+          partidos: stats.length,
+          descripcion: perfil.biografia || "Jugador registrado en ScoutMe.",
+          logros: ["Perfil creado en ScoutMe", "Estadísticas cargadas por el jugador"],
+          videos: ["Videos pendientes de carga"],
+        });
+      } catch (error) {
+        console.error("Error al cargar jugador desde MySQL:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    cargarJugadorBD();
+  }, [id]);
+
+  const jugador =
+    id?.startsWith("db-")
+      ? jugadorBD
+      : jugadores.find((j) => j.id === Number(id)) || jugadores[0];
+
+  if (loading) {
+    return (
+      <main className="profile-page">
+        <p>Cargando perfil...</p>
+      </main>
+    );
+  }
+
+  if (!jugador) {
+    return (
+      <main className="profile-page">
+        <button className="back-btn" onClick={() => navigate("/jugadores")}>
+          ← Volver a jugadores
+        </button>
+        <h1>Perfil no encontrado</h1>
+      </main>
+    );
+  }
+
   const statsChartData = [
-    {
-      nombre: "Goles",
-      valor: jugador.goles,
-    },
-    {
-      nombre: "Asistencias",
-      valor: jugador.asistencias,
-    },
-    {
-      nombre: "Partidos",
-      valor: jugador.partidos,
-    },
+    { nombre: "Goles", valor: jugador.goles },
+    { nombre: "Asistencias", valor: jugador.asistencias },
+    { nombre: "Partidos", valor: jugador.partidos },
   ];
 
   return (
@@ -226,36 +289,15 @@ export default function PlayerProfile() {
             <div><strong>{jugador.asistencias}</strong><span>Asistencias</span></div>
             <div><strong>{jugador.minutos}</strong><span>Minutos</span></div>
           </div>
+
           <div className="profile-chart">
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={statsChartData}>
-                <CartesianGrid
-                  stroke="rgba(0,0,0,0.08)"
-                  strokeDasharray="3 3"
-                />
-                <XAxis
-                  dataKey="nombre"
-                  tick={{ fill: "#374151", fontSize: 13 }}
-                />
-
-                <YAxis
-                  tick={{ fill: "#374151", fontSize: 13 }}
-                />
-                <Tooltip
-                  formatter={(value) => [`${value}`, "Cantidad"]}
-                  contentStyle={{
-                    background: "#0b4ea2",
-                    border: "none",
-                    borderRadius: "12px",
-                    color: "#fff",
-                    boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
-                  }}
-                />
-                <Bar
-                  dataKey="valor"
-                  fill="#1694ff"
-                  radius={[6, 6, 0, 0]}
-                />
+                <CartesianGrid stroke="rgba(0,0,0,0.08)" strokeDasharray="3 3" />
+                <XAxis dataKey="nombre" tick={{ fill: "#374151", fontSize: 13 }} />
+                <YAxis tick={{ fill: "#374151", fontSize: 13 }} />
+                <Tooltip />
+                <Bar dataKey="valor" fill="#1694ff" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
