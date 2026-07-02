@@ -165,3 +165,13 @@ export const eliminarEstadistica = async (id) => {
 
   return res.json();
 };
+
+export const getPerfiles = async () => {
+  const res = await fetch(`${API_URL}/perfiles`);
+
+  if (!res.ok) {
+    throw new Error("Error al obtener jugadores");
+  }
+
+  return res.json();
+};

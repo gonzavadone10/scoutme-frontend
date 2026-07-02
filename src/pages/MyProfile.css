@@ -65,3 +65,66 @@
   font-weight: 800;
   cursor: pointer;
 }
+
+.profile-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.profile-button.secondary {
+  background: #2563eb;
+}
+
+.profile-stats-section {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.profile-stats-section h3 {
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.profile-stats-list {
+  display: grid;
+  gap: 16px;
+}
+
+.profile-stat-card {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.profile-stat-card h4 {
+  color: #fff;
+  margin: 0 0 14px;
+}
+
+.profile-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.profile-stat-grid p {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 0;
+}
+
+.profile-stat-grid strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.profile-stat-grid span {
+  font-size: 22px;
+  font-weight: 900;
+}

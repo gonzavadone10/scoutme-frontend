@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { eliminarPerfil, getPerfil } from "../services/api";
+import { eliminarPerfil, getEstadisticas, getPerfil } from "../services/api";
 import "./MyProfile.css";
 
 export default function MyProfile() {
@@ -8,6 +8,7 @@ export default function MyProfile() {
 
   const user = JSON.parse(localStorage.getItem("user"));
   const [perfil, setPerfil] = useState(null);
+  const [estadisticas, setEstadisticas] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -20,6 +21,9 @@ export default function MyProfile() {
       try {
         const data = await getPerfil(user.id);
         setPerfil(data);
+
+        const statsData = await getEstadisticas(data.id);
+        setEstadisticas(statsData);
       } catch (error) {
         setPerfil(null);
       } finally {
@@ -39,6 +43,8 @@ export default function MyProfile() {
       alert("No se pudo eliminar el perfil");
     }
   };
+
+  const ultimosPartidos = estadisticas.slice(0, 3);
 
   if (!user) {
     return (
@@ -112,16 +118,55 @@ export default function MyProfile() {
           <strong>Biografía:</strong> {perfil.biografia}
         </p>
 
-        <Link to="/crear-perfil" className="profile-button">
-          Editar perfil
-        </Link>
+        <div className="profile-actions">
+          <Link to="/crear-perfil" className="profile-button">
+            Editar perfil
+          </Link>
 
-        <button
-          className="profile-delete-button"
-          onClick={handleEliminarPerfil}
-        >
-          Eliminar perfil
-        </button>
+          <Link to="/estadisticas" className="profile-button secondary">
+            Mis estadísticas
+          </Link>
+
+          <button
+            className="profile-delete-button"
+            onClick={handleEliminarPerfil}
+          >
+            Eliminar perfil
+          </button>
+        </div>
+
+        <div className="profile-stats-section">
+          <h3>Últimos partidos cargados</h3>
+
+          {ultimosPartidos.length === 0 ? (
+            <p>Todavía no cargaste estadísticas.</p>
+          ) : (
+            <div className="profile-stats-list">
+              {ultimosPartidos.map((stat) => (
+                <div className="profile-stat-card" key={stat.id}>
+                  <h4>⚽ vs {stat.rival || "Rival no informado"}</h4>
+
+                  <div className="profile-stat-grid">
+                    <p>
+                      <strong>Goles</strong>
+                      <span>{stat.goles}</span>
+                    </p>
+
+                    <p>
+                      <strong>Asistencias</strong>
+                      <span>{stat.asistencias}</span>
+                    </p>
+
+                    <p>
+                      <strong>Minutos</strong>
+                      <span>{stat.minutos}</span>
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
     </main>
   );

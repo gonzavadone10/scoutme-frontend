@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getPerfiles } from "../services/api";
 
 const jugadoresMock = [
   {
@@ -132,13 +133,48 @@ const jugadoresMock = [
 
 export default function Jugadores() {
   const navigate = useNavigate();
+
+  const [jugadoresDB, setJugadoresDB] = useState([]);
   const [busqueda, setBusqueda] = useState("");
   const [posicion, setPosicion] = useState("Todas");
   const [soloValidados, setSoloValidados] = useState(false);
 
-  const posiciones = ["Todas", ...new Set(jugadoresMock.map((j) => j.posicion))];
+  useEffect(() => {
+    const cargarPerfiles = async () => {
+      try {
+        const data = await getPerfiles();
+        setJugadoresDB(data);
+      } catch (error) {
+        console.error("Error al cargar perfiles:", error);
+      }
+    };
 
-  const jugadoresFiltrados = jugadoresMock.filter((jugador) => {
+    cargarPerfiles();
+  }, []);
+
+  const jugadoresDesdeBD = jugadoresDB.map((j) => ({
+    id: `db-${j.perfil_id}`,
+    perfilId: j.perfil_id,
+    usuarioId: j.usuario_id,
+    nombre: j.nombre_completo,
+    posicion: j.posicion || "Sin posición",
+    edad: j.edad || "-",
+    club: j.club || "Sin club",
+    pie: j.pie_habil || "Sin informar",
+    estado: "Perfil registrado",
+    validado: true,
+    goles: 0,
+    asistencias: 0,
+    minutos: 0,
+    descripcion: j.biografia || "Jugador registrado en ScoutMe.",
+    origen: "mysql",
+  }));
+
+  const jugadores = [...jugadoresMock, ...jugadoresDesdeBD];
+
+  const posiciones = ["Todas", ...new Set(jugadores.map((j) => j.posicion))];
+
+  const jugadoresFiltrados = jugadores.filter((jugador) => {
     const coincideBusqueda =
       jugador.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
       jugador.club.toLowerCase().includes(busqueda.toLowerCase()) ||
@@ -147,7 +183,9 @@ export default function Jugadores() {
     const coincidePosicion =
       posicion === "Todas" || jugador.posicion === posicion;
 
-    return coincideBusqueda && coincidePosicion;
+    const coincideValidado = !soloValidados || jugador.validado;
+
+    return coincideBusqueda && coincidePosicion && coincideValidado;
   });
 
   return (
@@ -156,8 +194,9 @@ export default function Jugadores() {
         <p className="players-kicker">Scouting digital</p>
         <h1>Jugadores</h1>
         <p>
-          Explorá perfiles deportivos con estadísticas, estado físico y validaciones.
-          Usá filtros para encontrar jugadores según las necesidades del club o entrenador.
+          Explorá perfiles deportivos con estadísticas, estado físico y
+          validaciones. Usá filtros para encontrar jugadores según las
+          necesidades del club o entrenador.
         </p>
       </section>
 
@@ -194,8 +233,9 @@ export default function Jugadores() {
       <section className="players-grid">
         {jugadoresFiltrados.map((jugador) => (
           <article
-            className={`player-card scout-card ${soloValidados && !jugador.validado ? "player-card-disabled" : ""
-              }`}
+            className={`player-card scout-card ${
+              soloValidados && !jugador.validado ? "player-card-disabled" : ""
+            }`}
             key={jugador.id}
           >
             <div className="player-card-top">
@@ -259,15 +299,23 @@ export default function Jugadores() {
             </div>
 
             <div className="player-actions">
-              <button onClick={() => window.location.href = `/jugadores/${jugador.id}`}>
+              <button
+                onClick={() =>
+                  jugador.origen === "mysql"
+                    ? navigate(`/jugadores/${jugador.perfilId}`)
+                    : navigate(`/jugadores/${jugador.id}`)
+                }
+              >
                 Ver perfil
               </button>
+
               <button
                 className="secondary-action"
                 disabled={soloValidados && !jugador.validado}
               >
                 Contactar
               </button>
+
               <div className="players-actions">
                 <button
                   className="compare-btn"
@@ -280,13 +328,12 @@ export default function Jugadores() {
           </article>
         ))}
       </section>
-      {
-        jugadoresFiltrados.length === 0 && (
-          <p className="empty-players">
-            No se encontraron jugadores con esos filtros.
-          </p>
-        )
-      }
-    </main >
+
+      {jugadoresFiltrados.length === 0 && (
+        <p className="empty-players">
+          No se encontraron jugadores con esos filtros.
+        </p>
+      )}
+    </main>
   );
 }

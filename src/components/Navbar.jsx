@@ -46,10 +46,6 @@ export default function Navbar() {
             Mi Perfil
           </NavLink>
 
-          <NavLink to="/estadisticas" className={linkClass}>
-            Estadísticas
-          </NavLink>
-
           <NavLink to="/quienes-somos" className={linkClass}>
             Quiénes Somos
           </NavLink>
