@@ -161,7 +161,7 @@ export default function Jugadores() {
     edad: j.edad || "-",
     club: j.club || "Sin club",
     pie: j.pie_habil || "Sin informar",
-    estado: "Perfil registrado",
+    estado: j.estado_fisico || "No informado",
     validado: true,
     goles: Number(j.goles),
     asistencias: Number(j.asistencias),

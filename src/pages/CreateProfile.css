@@ -26,6 +26,21 @@
   margin-bottom: 16px;
 }
 
+.create-profile-grid input,
+.create-profile-grid select {
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+
+
 .create-profile-card input,
 .create-profile-card textarea {
   width: 100%;

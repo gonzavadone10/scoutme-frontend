@@ -54,9 +54,9 @@ a:hover {
 }
 
 .navbar {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 1rem 1.5rem;
+  padding: 0.65rem 1.6rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -69,25 +69,23 @@ a:hover {
 }
 
 .logo-circle {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background-color: var(--primary);
+  width: 24px;
+  height: 24px;
 }
 
 .logo-text {
-  font-size: 1.9rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  color: #0f172a;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.45rem;
 }
 
 .nav-links a {
+  font-size: 0.92rem;
   color: #0f172a;
   font-weight: 500;
 }
@@ -99,15 +97,23 @@ a:hover {
 .nav-actions {
   display: flex;
   align-items: center;
+  gap: 14px;
 }
 
+.navbar-user {
+  font-size: 0.9rem;
+}
+
+
 .btn-nav-primary {
-  padding: 0.6rem 1.3rem;
+  padding: 0.5rem 1.05rem;
   border-radius: 999px;
   background-color: var(--primary);
   color: #ffffff;
   border: none;
   cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .btn-nav-primary:hover {
@@ -121,7 +127,7 @@ a:hover {
 .main-container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 140px 1.5rem 4rem;
+  padding: 120px 1.5rem 4rem;
 }
 
 /* ===================== */
@@ -130,8 +136,8 @@ a:hover {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 1.6fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.15fr 1.45fr;
+  gap: 2.1rem;
   margin-bottom: 3rem;
 }
 
@@ -142,13 +148,13 @@ a:hover {
 }
 
 .hero-title {
-  font-size: 2.8rem;
+  font-size: 2.55rem;
   margin-bottom: 0.75rem;
   color: #ffffff;
 }
 
 .hero-subtitle {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: rgba(255,255,255,0.88);
   margin-bottom: 1.5rem;
   line-height: 1.6;

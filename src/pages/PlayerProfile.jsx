@@ -199,7 +199,7 @@ export default function PlayerProfile() {
           edad: perfil.edad,
           club: perfil.club,
           pie: perfil.pie_habil,
-          estado: "Perfil registrado",
+          estado: "No informado",
           validado: true,
           goles: Number(perfil.goles || 0),
           asistencias: Number(perfil.asistencias || 0),

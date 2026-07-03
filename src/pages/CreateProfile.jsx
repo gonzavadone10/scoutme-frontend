@@ -19,6 +19,7 @@ export default function CreateProfile() {
   const [posicion, setPosicion] = useState("");
   const [club, setClub] = useState("");
   const [pie, setPie] = useState("");
+  const [estadoFisico, setEstadoFisico] = useState("");
   const [biografia, setBiografia] = useState("");
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export default function CreateProfile() {
         setPosicion(perfil.posicion || "");
         setClub(perfil.club || "");
         setPie(perfil.pie_habil || "");
+        setEstadoFisico(perfil.estado_fisico || "");
         setBiografia(perfil.biografia || "");
       } catch (error) {
         setPerfilExistente(false);
@@ -60,6 +62,7 @@ export default function CreateProfile() {
       posicion,
       club,
       pieHabil: pie,
+      estadoFisico,
       biografia,
     };
 
@@ -139,6 +142,18 @@ export default function CreateProfile() {
             value={pie}
             onChange={(e) => setPie(e.target.value)}
           />
+
+          <select
+  value={estadoFisico}
+  onChange={(e) => setEstadoFisico(e.target.value)}
+>
+  <option value="" disabled>
+    Estado físico
+  </option>
+  <option value="Óptimo">Óptimo</option>
+  <option value="En recuperación">En recuperación</option>
+  <option value="Lesionado">Lesionado</option>
+</select>
         </div>
 
         <textarea

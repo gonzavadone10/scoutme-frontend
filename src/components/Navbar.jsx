@@ -55,23 +55,10 @@ export default function Navbar() {
           </NavLink>
         </div>
 
-        <div
-          className="nav-actions"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-          }}
-        >
+        <div className="nav-actions">
           {user ? (
             <>
-              <span
-                style={{
-                  fontWeight: "600",
-                  color: "#071a2d",
-                  whiteSpace: "nowrap",
-                }}
-              >
+              <span className="navbar-user">
                 👤 {primerNombre}
               </span>
 

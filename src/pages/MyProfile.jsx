@@ -115,16 +115,16 @@ export default function MyProfile() {
         </p>
 
         <p>
+          <strong>Estado físico:</strong> {perfil.estado_fisico || "No informado"}
+        </p>
+
+        <p>
           <strong>Biografía:</strong> {perfil.biografia}
         </p>
 
         <div className="profile-actions">
           <Link to="/crear-perfil" className="profile-button">
             Editar perfil
-          </Link>
-
-          <Link to="/estadisticas" className="profile-button secondary">
-            Mis estadísticas
           </Link>
 
           <button
