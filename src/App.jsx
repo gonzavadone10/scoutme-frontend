@@ -13,6 +13,7 @@ import PlayerProfile from "./pages/PlayerProfile";
 import ComparePlayers from "./pages/ComparePlayers";
 import CreateProfile from "./pages/CreateProfile";
 import AdminDashboard from "./pages/AdminDashboard";
+import PlayerContact from "./pages/PlayerContact";
 
 export default function App() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/estadisticas" element={<Stats />} />
         <Route path="/crear-perfil" element={<CreateProfile />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/contacto/:id" element={<PlayerContact />} />
       </Routes>
     </div>
   );

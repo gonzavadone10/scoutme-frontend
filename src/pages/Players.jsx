@@ -133,11 +133,14 @@ const jugadoresMock = [
 
 export default function Jugadores() {
   const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user"));
 
   const [jugadoresDB, setJugadoresDB] = useState([]);
   const [busqueda, setBusqueda] = useState("");
   const [posicion, setPosicion] = useState("Todas");
   const [soloValidados, setSoloValidados] = useState(false);
+  const puedeContactar =
+    user?.role === "Entrenador" || user?.role === "Scout";
 
   useEffect(() => {
     const cargarPerfiles = async () => {
@@ -306,7 +309,8 @@ export default function Jugadores() {
 
               <button
                 className="secondary-action"
-                disabled={soloValidados && !jugador.validado}
+                disabled={(soloValidados && !jugador.validado) || !puedeContactar}
+                onClick={() => navigate(`/contacto/${jugador.id}`)}
               >
                 Contactar
               </button>

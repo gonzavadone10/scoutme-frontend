@@ -42,9 +42,17 @@ export default function Navbar() {
             Jugadores
           </NavLink>
 
-          <NavLink to="/mi-perfil" className={linkClass}>
-            Mi Perfil
-          </NavLink>
+          {user?.role === "Admin" && (
+            <NavLink to="/admin" className={linkClass}>
+              Panel Admin
+            </NavLink>
+          )}
+
+          {user?.role === "Jugador" && (
+            <NavLink to="/mi-perfil" className={linkClass}>
+              Mi Perfil
+            </NavLink>
+          )}
 
           <NavLink to="/quienes-somos" className={linkClass}>
             Quiénes Somos

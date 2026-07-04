@@ -1636,3 +1636,51 @@ textarea.form-input {
     grid-template-columns: 1fr;
   }
 }
+
+.contact-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+  color: white;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+}
+
+.contact-card h1 {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.contact-player-box {
+  margin: 22px 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+.contact-player-box h2 {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.contact-player-box p {
+  color: rgba(255,255,255,0.9);
+  margin: 6px 0;
+}
+
+.contact-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-card textarea {
+  min-height: 140px;
+}

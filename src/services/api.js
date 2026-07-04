@@ -175,3 +175,13 @@ export const getPerfiles = async () => {
 
   return res.json();
 };
+
+export const getTodosLosPerfiles = async () => {
+    const res = await fetch(`${API_URL}/perfiles`);
+
+    if (!res.ok) {
+        throw new Error("Error al obtener perfiles");
+    }
+
+    return res.json();
+};

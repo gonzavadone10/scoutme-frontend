@@ -127,6 +127,10 @@ export default function MyProfile() {
             Editar perfil
           </Link>
 
+          <Link to="/estadisticas" className="profile-button">
+            Mis estadísticas
+          </Link>
+
           <button
             className="profile-delete-button"
             onClick={handleEliminarPerfil}
@@ -134,7 +138,6 @@ export default function MyProfile() {
             Eliminar perfil
           </button>
         </div>
-
         <div className="profile-stats-section">
           <h3>Últimos partidos cargados</h3>
 

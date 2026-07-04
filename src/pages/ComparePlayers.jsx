@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     ResponsiveContainer,
@@ -10,6 +10,7 @@ import {
     CartesianGrid,
     Legend,
 } from "recharts";
+import { getTodosLosPerfiles } from "../services/api";
 
 const jugadores = [
     {
@@ -116,9 +117,43 @@ const jugadores = [
 export default function ComparePlayers() {
     const [player1Id, setPlayer1Id] = useState(1);
     const [player2Id, setPlayer2Id] = useState(9);
+    const [jugadoresBD, setJugadoresBD] = useState([]);
     const navigate = useNavigate();
-    const player1 = jugadores.find((j) => j.id === Number(player1Id));
-    const player2 = jugadores.find((j) => j.id === Number(player2Id));
+
+    useEffect(() => {
+        cargarJugadores();
+    }, []);
+
+    const cargarJugadores = async () => {
+        try {
+            const perfiles = await getTodosLosPerfiles();
+
+            const jugadoresDesdeBD = perfiles.map((j) => ({
+                id: `db-${j.perfil_id}`,
+                nombre: j.nombre_completo,
+                posicion: j.posicion,
+                club: j.club,
+                validado: true,
+                goles: Number(j.goles),
+                asistencias: Number(j.asistencias),
+                partidos: 1,
+                minutos: Number(j.minutos),
+            }));
+
+            setJugadoresBD(jugadoresDesdeBD);
+
+        } catch (error) {
+            console.error(error);
+        }
+    };
+    const todosLosJugadores = [...jugadores, ...jugadoresBD];
+    const player1 = todosLosJugadores.find(
+        (j) => String(j.id) === String(player1Id)
+    );
+
+    const player2 = todosLosJugadores.find(
+        (j) => String(j.id) === String(player2Id)
+    );
 
     const comparisonData = [
         {
@@ -148,12 +183,11 @@ export default function ComparePlayers() {
             </h1>
 
             <div className="compare-selects">
-
                 <select
                     value={player1Id}
                     onChange={(e) => setPlayer1Id(e.target.value)}
                 >
-                    {jugadores.map((j) => (
+                    {todosLosJugadores.map((j) => (
                         <option key={j.id} value={j.id}>
                             {j.nombre}
                         </option>
@@ -164,13 +198,12 @@ export default function ComparePlayers() {
                     value={player2Id}
                     onChange={(e) => setPlayer2Id(e.target.value)}
                 >
-                    {jugadores.map((j) => (
+                    {todosLosJugadores.map((j) => (
                         <option key={j.id} value={j.id}>
                             {j.nombre}
                         </option>
                     ))}
                 </select>
-
             </div>
 
             <div className="compare-profile-cards">
