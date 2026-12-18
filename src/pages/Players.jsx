@@ -2,134 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getPerfiles } from "../services/api";
 
-const jugadoresMock = [
-  {
-    id: 1,
-    nombre: "Matías Romero",
-    posicion: "Extremo derecho",
-    edad: 19,
-    club: "Club Atlético Norte",
-    pie: "Derecho",
-    estado: "Excelente estado físico",
-    validado: true,
-    goles: 12,
-    asistencias: 7,
-    minutos: 840,
-    descripcion: "Rápido, desequilibrante, buen uno contra uno.",
-  },
-  {
-    id: 2,
-    nombre: "Franco Pérez",
-    posicion: "Volante central",
-    edad: 21,
-    club: "Deportivo Sur",
-    pie: "Derecho",
-    estado: "Muy buen estado físico",
-    validado: true,
-    goles: 4,
-    asistencias: 11,
-    minutos: 1020,
-    descripcion: "Buen visión de juego, distribuidor, orden táctico.",
-  },
-  {
-    id: 3,
-    nombre: "Lucas Torres",
-    posicion: "Defensor central",
-    edad: 22,
-    club: "Atlético Oeste",
-    pie: "Izquierdo",
-    estado: "Óptimo, sin lesiones recientes",
-    validado: false,
-    goles: 2,
-    asistencias: 1,
-    minutos: 1150,
-    descripcion: "Fuerte en el mano a mano, juego aéreo sólido.",
-  },
-  {
-    id: 4,
-    nombre: "Tomás Aguirre",
-    posicion: "Delantero centro",
-    edad: 20,
-    club: "Barrio Norte FC",
-    pie: "Derecho",
-    estado: "Bueno",
-    validado: true,
-    goles: 18,
-    asistencias: 3,
-    minutos: 970,
-    descripcion: "Definidor, buen posicionamiento en el área.",
-  },
-  {
-    id: 5,
-    nombre: "Nicolás Silva",
-    posicion: "Lateral izquierdo",
-    edad: 18,
-    club: "Juventud Sur",
-    pie: "Izquierdo",
-    estado: "En recuperación leve",
-    validado: false,
-    goles: 1,
-    asistencias: 6,
-    minutos: 760,
-    descripcion: "Recorrido largo, buen centro y velocidad.",
-  },
-  {
-    id: 6,
-    nombre: "Bruno Medina",
-    posicion: "Arquero",
-    edad: 23,
-    club: "San Martín FC",
-    pie: "Derecho",
-    estado: "Excelente estado físico",
-    validado: true,
-    goles: 0,
-    asistencias: 0,
-    minutos: 1200,
-    descripcion: "Reflejos rápidos, buen juego con los pies.",
-  },
-  {
-    id: 7,
-    nombre: "Santiago López",
-    posicion: "Enganche",
-    edad: 20,
-    club: "Estrella del Sur",
-    pie: "Derecho",
-    estado: "A mejorar",
-    validado: true,
-    goles: 9,
-    asistencias: 10,
-    minutos: 930,
-    descripcion: "Volante creativo, buen pase entre líneas y llegada al área.",
-  },
-  {
-    id: 8,
-    nombre: "Agustín Herrera",
-    posicion: "Lateral derecho",
-    edad: 19,
-    club: "Defensores Unidos",
-    pie: "Derecho",
-    estado: "Excelente estado físico",
-    validado: false,
-    goles: 1,
-    asistencias: 5,
-    minutos: 880,
-    descripcion: "Rápido para proyectarse, intenso en marca y recuperación.",
-  },
-  {
-    id: 9,
-    nombre: "Joaquín Morales",
-    posicion: "Delantero centro",
-    edad: 22,
-    club: "Atlético Barrio Sur",
-    pie: "Izquierdo",
-    estado: "Óptimo, sin lesiones recientes",
-    validado: true,
-    goles: 15,
-    asistencias: 4,
-    minutos: 1010,
-    descripcion: "Potente, buen juego de espaldas y definición dentro del área.",
-  },
-];
 
 export default function Jugadores() {
   const navigate = useNavigate();
@@ -138,7 +10,6 @@ export default function Jugadores() {
   const [jugadoresDB, setJugadoresDB] = useState([]);
   const [busqueda, setBusqueda] = useState("");
   const [posicion, setPosicion] = useState("Todas");
-  const [soloValidados, setSoloValidados] = useState(false);
   const puedeContactar =
     user?.role === "Entrenador" || user?.role === "Scout";
 
@@ -165,7 +36,7 @@ export default function Jugadores() {
     club: j.club || "Sin club",
     pie: j.pie_habil || "Sin informar",
     estado: j.estado_fisico || "No informado",
-    validado: true,
+    esDemo: Number(j.es_demo) === 1,
     goles: Number(j.goles),
     asistencias: Number(j.asistencias),
     minutos: Number(j.minutos),
@@ -173,7 +44,7 @@ export default function Jugadores() {
     origen: "mysql",
   }));
 
-  const jugadores = [...jugadoresMock, ...jugadoresDesdeBD];
+  const jugadores = jugadoresDesdeBD;
 
   const posiciones = ["Todas", ...new Set(jugadores.map((j) => j.posicion))];
 
@@ -186,9 +57,8 @@ export default function Jugadores() {
     const coincidePosicion =
       posicion === "Todas" || jugador.posicion === posicion;
 
-    const coincideValidado = !soloValidados || jugador.validado;
 
-    return coincideBusqueda && coincidePosicion && coincideValidado;
+    return coincideBusqueda && coincidePosicion;
   });
 
   return (
@@ -197,8 +67,7 @@ export default function Jugadores() {
         <p className="players-kicker">Scouting digital</p>
         <h1>Jugadores</h1>
         <p>
-          Explorá perfiles deportivos con estadísticas, estado físico y
-          validaciones. Usá filtros para encontrar jugadores según las
+          Explorá perfiles deportivos con estadísticas y estado físico. Usá filtros para encontrar jugadores según las
           necesidades del club o entrenador.
         </p>
       </section>
@@ -219,14 +88,7 @@ export default function Jugadores() {
           ))}
         </select>
 
-        <label className="validated-check">
-          <input
-            type="checkbox"
-            checked={soloValidados}
-            onChange={(e) => setSoloValidados(e.target.checked)}
-          />
-          Solo validados
-        </label>
+        
       </section>
 
       <section className="players-count">
@@ -236,8 +98,7 @@ export default function Jugadores() {
       <section className="players-grid">
         {jugadoresFiltrados.map((jugador) => (
           <article
-            className={`player-card scout-card ${soloValidados && !jugador.validado ? "player-card-disabled" : ""
-              }`}
+            className="player-card scout-card"
             key={jugador.id}
           >
             <div className="player-card-top">
@@ -248,14 +109,8 @@ export default function Jugadores() {
                 <p className="player-pos">{jugador.posicion}</p>
               </div>
 
-              <span
-                className={
-                  jugador.validado
-                    ? "player-badge validated"
-                    : "player-badge pending"
-                }
-              >
-                {jugador.validado ? "Validado" : "Pendiente"}
+              <span className="player-badge pending">
+                {jugador.esDemo ? "Demostración" : "Registrado"}
               </span>
             </div>
 
@@ -309,7 +164,7 @@ export default function Jugadores() {
 
               <button
                 className="secondary-action"
-                disabled={(soloValidados && !jugador.validado) || !puedeContactar}
+                disabled={jugador.esDemo || !puedeContactar}
                 onClick={() => navigate(`/contacto/${jugador.id}`)}
               >
                 Contactar

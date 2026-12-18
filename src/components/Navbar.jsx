@@ -48,6 +48,18 @@ export default function Navbar() {
             </NavLink>
           )}
 
+          {user?.role === "Entrenador" && (
+            <NavLink to="/entrenador" className={linkClass}>
+              Panel Entrenador
+            </NavLink>
+          )}
+
+          {user?.role === "Scout" && (
+            <NavLink to="/scout" className={linkClass}>
+              Panel Scout
+            </NavLink>
+          )}
+
           {user?.role === "Jugador" && (
             <NavLink to="/mi-perfil" className={linkClass}>
               Mi Perfil

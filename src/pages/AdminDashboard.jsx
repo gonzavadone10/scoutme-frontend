@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import "./AdminDashboard.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
 export default function AdminDashboard() {
   const [resumen, setResumen] = useState(null);
@@ -12,8 +14,8 @@ export default function AdminDashboard() {
 
   const cargarDatos = async () => {
     try {
-      const resumenRes = await fetch("http://localhost:4000/api/admin/resumen");
-      const usuariosRes = await fetch("http://localhost:4000/api/admin/usuarios");
+      const resumenRes = await fetch(`${API_URL}/admin/resumen`);
+      const usuariosRes = await fetch(`${API_URL}/admin/usuarios`);
 
       if (!resumenRes.ok || !usuariosRes.ok) {
         throw new Error("No se pudieron cargar los datos del panel");

@@ -94,7 +94,7 @@ export default function Stats() {
 
         {perfil && (
           <div className="stats-profile-card">
-            <h2>{perfil.nombre}</h2>
+            <h2>{user?.nombreCompleto}</h2>
 
             <p>
               <strong>Posición:</strong> {perfil.posicion}

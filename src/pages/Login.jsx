@@ -37,11 +37,11 @@ export default function Login() {
           break;
 
         case "Entrenador":
-          navigate("/");
+          navigate("/entrenador");
           break;
 
         case "Scout":
-          navigate("/");
+          navigate("/scout");
           break;
 
         case "Jugador":

@@ -1,4 +1,17 @@
-const API_URL = "http://localhost:4000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
+
+const headersAutenticados = () => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    throw new Error("Debés iniciar sesión para realizar esta operación");
+  }
+
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+};
 
 export const registerUser = async (userData) => {
   const res = await fetch(`${API_URL}/auth/register`, {
@@ -87,7 +100,7 @@ export const getPerfil = async (usuarioId) => {
 export const crearPerfil = async (perfil) => {
   const res = await fetch(`${API_URL}/perfiles`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: headersAutenticados(),
     body: JSON.stringify(perfil),
   });
 
@@ -102,7 +115,7 @@ export const crearPerfil = async (perfil) => {
 export const actualizarPerfil = async (usuarioId, perfil) => {
   const res = await fetch(`${API_URL}/perfiles/${usuarioId}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: headersAutenticados(),
     body: JSON.stringify(perfil),
   });
 
@@ -117,6 +130,7 @@ export const actualizarPerfil = async (usuarioId, perfil) => {
 export const eliminarPerfil = async (usuarioId) => {
   const res = await fetch(`${API_URL}/perfiles/${usuarioId}`, {
     method: "DELETE",
+    headers: headersAutenticados(),
   });
 
   if (!res.ok) {
@@ -141,7 +155,7 @@ export const getEstadisticas = async (perfilId) => {
 export const crearEstadistica = async (estadistica) => {
   const res = await fetch(`${API_URL}/estadisticas`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: headersAutenticados(),
     body: JSON.stringify(estadistica),
   });
 
@@ -156,6 +170,7 @@ export const crearEstadistica = async (estadistica) => {
 export const eliminarEstadistica = async (id) => {
   const res = await fetch(`${API_URL}/estadisticas/${id}`, {
     method: "DELETE",
+    headers: headersAutenticados(),
   });
 
   if (!res.ok) {

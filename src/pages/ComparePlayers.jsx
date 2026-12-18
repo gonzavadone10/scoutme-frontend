@@ -12,111 +12,11 @@ import {
 } from "recharts";
 import { getTodosLosPerfiles } from "../services/api";
 
-const jugadores = [
-    {
-        id: 1,
-        nombre: "Matías Romero",
-        posicion: "Extremo derecho",
-        club: "Club Atlético Norte",
-        validado: true,
-        goles: 12,
-        asistencias: 7,
-        partidos: 18,
-        minutos: 840,
-    },
-    {
-        id: 2,
-        nombre: "Franco Pérez",
-        posicion: "Volante central",
-        club: "Deportivo Sur",
-        validado: true,
-        goles: 4,
-        asistencias: 11,
-        partidos: 20,
-        minutos: 1020,
-    },
-    {
-        id: 3,
-        nombre: "Lucas Torres",
-        posicion: "Defensor central",
-        club: "Atlético Oeste",
-        validado: false,
-        goles: 2,
-        asistencias: 1,
-        partidos: 21,
-        minutos: 1150,
-    },
-    {
-        id: 4,
-        nombre: "Tomás Aguirre",
-        posicion: "Delantero centro",
-        club: "Barrio Norte FC",
-        validado: true,
-        goles: 18,
-        asistencias: 3,
-        partidos: 19,
-        minutos: 970,
-    },
-    {
-        id: 5,
-        nombre: "Nicolás Silva",
-        posicion: "Lateral izquierdo",
-        club: "Juventud Sur",
-        validado: false,
-        goles: 1,
-        asistencias: 6,
-        partidos: 16,
-        minutos: 760,
-    },
-    {
-        id: 6,
-        nombre: "Bruno Medina",
-        posicion: "Arquero",
-        club: "San Martín FC",
-        validado: true,
-        goles: 0,
-        asistencias: 0,
-        partidos: 22,
-        minutos: 1200,
-    },
-    {
-        id: 7,
-        nombre: "Santiago López",
-        posicion: "Enganche",
-        club: "Estrella del Sur",
-        validado: true,
-        goles: 9,
-        asistencias: 10,
-        partidos: 18,
-        minutos: 930,
-    },
-    {
-        id: 8,
-        nombre: "Agustín Herrera",
-        posicion: "Lateral derecho",
-        club: "Defensores Unidos",
-        validado: false,
-        goles: 1,
-        asistencias: 5,
-        partidos: 17,
-        minutos: 880,
-    },
-    {
-        id: 9,
-        nombre: "Joaquín Morales",
-        posicion: "Delantero centro",
-        club: "Atlético Barrio Sur",
-        validado: true,
-        goles: 15,
-        asistencias: 4,
-        partidos: 20,
-        minutos: 1010,
-    },
-];
+
 
 export default function ComparePlayers() {
-    const [player1Id, setPlayer1Id] = useState(1);
-    const [player2Id, setPlayer2Id] = useState(9);
+    const [player1Id, setPlayer1Id] = useState("");
+    const [player2Id, setPlayer2Id] = useState("");
     const [jugadoresBD, setJugadoresBD] = useState([]);
     const navigate = useNavigate();
 
@@ -133,20 +33,21 @@ export default function ComparePlayers() {
                 nombre: j.nombre_completo,
                 posicion: j.posicion,
                 club: j.club,
-                validado: true,
+                esDemo: Number(j.es_demo) === 1,
                 goles: Number(j.goles),
                 asistencias: Number(j.asistencias),
-                partidos: 1,
                 minutos: Number(j.minutos),
             }));
 
             setJugadoresBD(jugadoresDesdeBD);
+            setPlayer1Id(jugadoresDesdeBD[0]?.id || "");
+            setPlayer2Id(jugadoresDesdeBD[1]?.id || jugadoresDesdeBD[0]?.id || "");
 
         } catch (error) {
             console.error(error);
         }
     };
-    const todosLosJugadores = [...jugadores, ...jugadoresBD];
+    const todosLosJugadores = jugadoresBD;
     const player1 = todosLosJugadores.find(
         (j) => String(j.id) === String(player1Id)
     );
@@ -155,21 +56,27 @@ export default function ComparePlayers() {
         (j) => String(j.id) === String(player2Id)
     );
 
+    if (!player1 || !player2) {
+        return (
+            <main className="compare-page">
+                <button className="back-btn" onClick={() => navigate("/jugadores")}>
+                    Volver a jugadores
+                </button>
+                <p>Esperando jugadores disponibles...</p>
+            </main>
+        );
+    }
+
     const comparisonData = [
         {
             estadistica: "Goles",
-            [player1.nombre]: player1.goles,
-            [player2.nombre]: player2.goles,
+            jugador1: player1.goles,
+            jugador2: player2.goles,
         },
         {
             estadistica: "Asistencias",
-            [player1.nombre]: player1.asistencias,
-            [player2.nombre]: player2.asistencias,
-        },
-        {
-            estadistica: "Partidos",
-            [player1.nombre]: player1.partidos,
-            [player2.nombre]: player2.partidos,
+            jugador1: player1.asistencias,
+            jugador2: player2.asistencias,
         },
     ];
 
@@ -189,7 +96,7 @@ export default function ComparePlayers() {
                 >
                     {todosLosJugadores.map((j) => (
                         <option key={j.id} value={j.id}>
-                            {j.nombre}
+                            {j.nombre}{j.esDemo ? " (Demo)" : ""}
                         </option>
                     ))}
                 </select>
@@ -200,7 +107,7 @@ export default function ComparePlayers() {
                 >
                     {todosLosJugadores.map((j) => (
                         <option key={j.id} value={j.id}>
-                            {j.nombre}
+                            {j.nombre}{j.esDemo ? " (Demo)" : ""}
                         </option>
                     ))}
                 </select>
@@ -208,8 +115,8 @@ export default function ComparePlayers() {
 
             <div className="compare-profile-cards">
                 <div className="compare-profile-card">
-                    <span className={player1.validado ? "profile-badge ok" : "profile-badge pending"}>
-                        {player1.validado ? "✓ Validado" : "⏳ Pendiente"}
+                    <span className="profile-badge pending">
+                        {player1.esDemo ? "Demostración" : "Registrado"}
                     </span>
 
                     <h2>{player1.nombre}</h2>
@@ -221,8 +128,8 @@ export default function ComparePlayers() {
                 </div>
 
                 <div className="compare-profile-card">
-                    <span className={player2.validado ? "profile-badge ok" : "profile-badge pending"}>
-                        {player2.validado ? "✓ Validado" : "⏳ Pendiente"}
+                    <span className="profile-badge pending">
+                        {player2.esDemo ? "Demostración" : "Registrado"}
                     </span>
 
                     <h2>{player2.nombre}</h2>
@@ -267,18 +174,7 @@ export default function ComparePlayers() {
                     </div>
                 </div>
 
-                <div className="compare-row">
-                    <div>Partidos</div>
-
-                    <div className={player1.partidos > player2.partidos ? "winner" : ""}>
-                        {player1.partidos}
-                    </div>
-
-                    <div className={player2.partidos > player1.partidos ? "winner" : ""}>
-                        {player2.partidos}
-                    </div>
-                </div>
-
+                
                 <div className="compare-row">
                     <div>Minutos</div>
 
@@ -290,8 +186,8 @@ export default function ComparePlayers() {
                         {player2.minutos}
                     </div>
                 </div>
-
             </div>
+
             <div className="compare-chart-card">
                 <h2>Comparación visual</h2>
 
@@ -326,6 +222,11 @@ export default function ComparePlayers() {
                         />
 
                         <Legend
+                            formatter={(value) => (
+                                <span style={{ color: "#ffffff" }}>
+                                    {value}
+                                </span>
+                            )}
                             wrapperStyle={{
                                 color: "#ffffff",
                                 fontSize: "14px",
@@ -334,13 +235,13 @@ export default function ComparePlayers() {
                         />
 
                         <Bar
-                            dataKey={player1.nombre}
+                            dataKey="jugador1" name={player1.nombre}
                             fill="#1694ff"
                             radius={[6, 6, 0, 0]}
                         />
 
                         <Bar
-                            dataKey={player2.nombre}
+                            dataKey="jugador2" name={player2.nombre}
                             fill="#7dd3fc"
                             radius={[6, 6, 0, 0]}
                         />
